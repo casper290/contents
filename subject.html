@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 선택과목 길라잡이</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Neutrals -->
+    <!-- Application Structure Plan: A user-centric, four-step single-page application. The flow guides students from self-reflection (Step 1) to exploring broad career fields (Step 2), then viewing dynamically updated, specific course recommendations (Step 3), and finally, reviewing a practical planning checklist (Step 4). This task-oriented structure is chosen over a linear document layout to make the complex decision-making process more manageable, interactive, and personalized, reducing user overwhelm and encouraging active exploration. -->
+    <!-- Visualization & Content Choices: Main content is textual. Goal: Organize & show relationships between careers and courses. Method: An interactive card-based system. A grid of clickable career field cards (HTML/Tailwind) updates a dedicated content area (JS). Interaction: User clicks a field card, and the app dynamically displays corresponding majors and recommended subjects in structured lists. Justification: This is more effective than a static table or chart for this type of relational data, providing a clean, focused view based on user choice. Checklist is an interactive HTML list. CONFIRMATION: NO SVG/Mermaid used. Library: Vanilla JS for DOM manipulation. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .step-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .field-card.active {
+            border-color: #3b82f6;
+            transform: scale(1.05);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.4);
+        }
+        .checklist-item.completed .check-icon::before {
+            content: '✔';
+            color: #16a34a;
+        }
+         .checklist-item.completed .checklist-text {
+            text-decoration: line-through;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="bg-white/80 backdrop-blur-sm sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold text-blue-600">선택과목 길라잡이</h1>
+            <div class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#step1" class="text-gray-600 hover:text-blue-600 transition">Step 1: 자기 탐색</a>
+                <a href="#step2" class="text-gray-600 hover:text-blue-600 transition">Step 2: 진로 탐색</a>
+                <a href="#step3" class="text-gray-600 hover:text-blue-600 transition">Step 3: 추천 과목</a>
+                <a href="#step4" class="text-gray-600 hover:text-blue-600 transition">Step 4: 계획 점검</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section class="text-center mb-20">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">나의 미래를 그리는 시간,</h2>
+            <p class="text-4xl md:text-5xl font-bold mb-6">현명한 선택과목 설계하기</p>
+            <p class="max-w-3xl mx-auto text-gray-600">
+                과목 선택은 단순히 수업을 고르는 것이 아니라, 여러분의 꿈과 미래를 연결하는 중요한 과정입니다.
+                이 길라잡이를 통해 여러분만의 특별한 시간표를 만들어 보세요.
+            </p>
+        </section>
+
+        <section id="step1" class="mb-20 py-10">
+            <div class="text-center mb-12">
+                <span class="text-blue-500 font-semibold">Step 1</span>
+                <h3 class="text-3xl font-bold mt-2">나를 알아보기: 모든 선택의 시작</h3>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+                    가장 중요한 것은 '나'를 아는 것입니다. 내가 무엇에 흥미를 느끼고, 어떤 것을 잘하는지 생각해보며<br class="hidden md:inline">
+                    아래의 질문들에 자유롭게 답해보세요.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="font-bold text-lg mb-4 text-center">🤔 나는 어떤 것에 흥미를 느끼나요?</h4>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="p-3 bg-gray-50 rounded-md">사람들의 마음을 이해하고 소통하는 것</li>
+                        <li class="p-3 bg-gray-50 rounded-md">복잡한 사회 문제의 원인을 분석하고 해결하는 것</li>
+                        <li class="p-3 bg-gray-50 rounded-md">자연의 원리를 탐구하고 실험하는 것</li>
+                        <li class="p-3 bg-gray-50 rounded-md">새로운 기술을 배우고 무언가를 만드는 것</li>
+                        <li class="p-3 bg-gray-50 rounded-md">아름다운 것을 창작하고 표현하는 것</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="font-bold text-lg mb-4 text-center">💪 내가 가장 자신 있는 것은 무엇인가요?</h4>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="p-3 bg-gray-50 rounded-md">논리적인 글로 생각을 명확하게 전달하기</li>
+                        <li class="p-3 bg-gray-50 rounded-md">복잡한 수식을 풀고 규칙을 찾아내기</li>
+                        <li class="p-3 bg-gray-50 rounded-md">새로운 언어를 배우고 유창하게 사용하기</li>
+                        <li class="p-3 bg-gray-50 rounded-md">꼼꼼하게 자료를 분석하고 발표하기</li>
+                        <li class="p-3 bg-gray-50 rounded-md">팀을 이끌고 협력하여 목표를 달성하기</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="step2" class="mb-20 py-10">
+            <div class="text-center mb-12">
+                <span class="text-blue-500 font-semibold">Step 2</span>
+                <h3 class="text-3xl font-bold mt-2">관심 분야 탐색하기</h3>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+                    나에 대해 충분히 생각했다면, 이제 넓은 세상으로 눈을 돌려볼 시간입니다.
+                    아래의 계열 중 관심이 가는 분야를 선택하여 관련 학과와 추천 과목을 확인해보세요.
+                </p>
+            </div>
+            <div id="field-container" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6 max-w-6xl mx-auto">
+                <div class="field-card bg-white p-4 rounded-lg shadow-md text-center cursor-pointer border-2 border-transparent" data-field="humanities">
+                    <div class="text-4xl mb-2">🏛️</div>
+                    <h4 class="font-bold">인문 계열</h4>
+                </div>
+                <div class="field-card bg-white p-4 rounded-lg shadow-md text-center cursor-pointer border-2 border-transparent" data-field="social">
+                    <div class="text-4xl mb-2">📈</div>
+                    <h4 class="font-bold">사회과학 계열</h4>
+                </div>
+                <div class="field-card bg-white p-4 rounded-lg shadow-md text-center cursor-pointer border-2 border-transparent" data-field="natural">
+                    <div class="text-4xl mb-2">🔬</div>
+                    <h4 class="font-bold">자연과학 계열</h4>
+                </div>
+                <div class="field-card bg-white p-4 rounded-lg shadow-md text-center cursor-pointer border-2 border-transparent" data-field="engineering">
+                    <div class="text-4xl mb-2">⚙️</div>
+                    <h4 class="font-bold">공학 계열</h4>
+                </div>
+                <div class="field-card bg-white p-4 rounded-lg shadow-md text-center cursor-pointer border-2 border-transparent" data-field="medical">
+                    <div class="text-4xl mb-2">🩺</div>
+                    <h4 class="font-bold">의약 계열</h4>
+                </div>
+                 <div class="field-card bg-white p-4 rounded-lg shadow-md text-center cursor-pointer border-2 border-transparent" data-field="arts">
+                    <div class="text-4xl mb-2">🎨</div>
+                    <h4 class="font-bold">예술·체육 계열</h4>
+                </div>
+            </div>
+        </section>
+        
+        <section id="step3" class="mb-20 min-h-[500px] py-10">
+             <div class="text-center mb-12">
+                <span class="text-blue-500 font-semibold">Step 3</span>
+                <h3 class="text-3xl font-bold mt-2">계열별 추천 과목 확인하기</h3>
+            </div>
+            <div id="recommendation-content" class="bg-white p-8 rounded-lg shadow-lg max-w-4xl mx-auto min-h-[400px] flex items-center justify-center transition-opacity duration-500">
+                <div class="text-center text-gray-500">
+                    <p class="text-2xl mb-4">👆</p>
+                    <p>Step 2에서 관심 계열을 선택하면<br>이곳에 맞춤 정보가 표시됩니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="step4" class="py-10">
+            <div class="text-center mb-12">
+                <span class="text-blue-500 font-semibold">Step 4</span>
+                <h3 class="text-3xl font-bold mt-2">나만의 교육과정 최종 점검하기</h3>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+                    과목 선택을 마쳤다면, 졸업과 대입에 문제가 없는지 마지막으로 꼼꼼하게 확인해보세요.
+                    아래 항목들을 하나씩 클릭하며 점검해봅시다.
+                </p>
+            </div>
+            <div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-md">
+                <ul id="checklist" class="space-y-4">
+                    <li class="checklist-item flex items-center cursor-pointer">
+                        <span class="check-icon w-6 h-6 mr-4 rounded-full bg-gray-200 text-center leading-6 font-bold text-gray-500"></span>
+                        <span class="checklist-text">3년간 총 이수학점이 174학점이 되나요?</span>
+                    </li>
+                    <li class="checklist-item flex items-center cursor-pointer">
+                        <span class="check-icon w-6 h-6 mr-4 rounded-full bg-gray-200 text-center leading-6 font-bold text-gray-500"></span>
+                        <span class="checklist-text">국어, 수학, 영어 교과의 총 이수학점이 81학점을 넘지 않나요?</span>
+                    </li>
+                    <li class="checklist-item flex items-center cursor-pointer">
+                        <span class="check-icon w-6 h-6 mr-4 rounded-full bg-gray-200 text-center leading-6 font-bold text-gray-500"></span>
+                        <span class="checklist-text">교과(군)별 필수 이수학점을 모두 충족했나요?</span>
+                    </li>
+                    <li class="checklist-item flex items-center cursor-pointer">
+                        <span class="check-icon w-6 h-6 mr-4 rounded-full bg-gray-200 text-center leading-6 font-bold text-gray-500"></span>
+                        <span class="checklist-text">과목의 위계성(예: '물리학Ⅰ' 이수 후 '물리학Ⅱ' 선택)을 고려했나요?</span>
+                    </li>
+                    <li class="checklist-item flex items-center cursor-pointer">
+                        <span class="check-icon w-6 h-6 mr-4 rounded-full bg-gray-200 text-center leading-6 font-bold text-gray-500"></span>
+                        <span class="checklist-text">나의 진로와 희망 학과에 맞는 선택을 했나요?</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="bg-gray-800 text-white mt-20">
+        <div class="container mx-auto px-6 py-4 text-center text-sm">
+            <p>&copy; 2025 선택과목 길라잡이. All rights reserved.</p>
+            <p class="text-gray-400 mt-1">본 자료는 학생들의 진로 설계를 돕기 위해 제작되었습니다.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const subjectData = {
+                humanities: {
+                    title: '🏛️ 인문 계열',
+                    description: '인간의 사상과 문화를 탐구하며, 인류에 대한 깊이 있는 이해를 추구하는 학문 분야입니다. 강력한 비판적 사고력과 공감 능력을 기를 수 있습니다.',
+                    majors: '국어국문, 영어영문, 사학, 철학, 심리학, 사회학, 미디어커뮤니케이션 등',
+                    coreSubjects: ['화법과 작문', '독서', '언어와 매체', '문학'],
+                    recommendedSubjects: ['심화 국어', '고전 읽기', '사회·문화', '생활과 윤리', '윤리와 사상', '세계사', '동아시아사', '심리학', '논리학', '제2외국어']
+                },
+                social: {
+                    title: '📈 사회과학 계열',
+                    description: '사회의 다양한 현상을 과학적이고 체계적으로 분석하여 문제 해결 방안을 모색하는 학문 분야입니다. 사회 구조를 이해하고 합리적인 의사결정 능력을 함양합니다.',
+                    majors: '경영, 경제, 행정, 정치외교, 통계, 사회복지 등',
+                    coreSubjects: ['확률과 통계', '사회·문화', '정치와 법', '경제'],
+                    recommendedSubjects: ['미적분', '세계사', '동아시아사', '세계지리', '생활과 윤리', '정보', '사회문제 탐구']
+                },
+                natural: {
+                    title: '🔬 자연과학 계열',
+                    description: '자연 현상의 기본 원리를 탐구하고 규명하는 순수 학문 분야입니다. 논리적 사고력과 과학적 탐구 능력을 바탕으로 자연의 신비를 파헤칩니다.',
+                    majors: '수학, 물리학, 화학, 생명과학, 지구과학, 천문학, 통계학 등',
+                    coreSubjects: ['미적분', '기하', '물리학Ⅱ', '화학Ⅱ', '생명과학Ⅱ'],
+                    recommendedSubjects: ['확률과 통계', '지구과학Ⅱ', '과학과제 연구', '융합과학 탐구', '정보']
+                },
+                engineering: {
+                    title: '⚙️ 공학 계열',
+                    description: '자연과학의 원리를 응용하여 인류의 삶을 편리하게 만드는 기술과 제품을 개발하는 학문 분야입니다. 창의적인 문제 해결 능력과 실용적 지식을 필요로 합니다.',
+                    majors: '기계공학, 전자전기공학, 컴퓨터공학, 건축공학, 신소재공학, 화학공학 등',
+                    coreSubjects: ['미적분', '기하', '물리학Ⅱ', '화학Ⅱ'],
+                    recommendedSubjects: ['확률과 통계', '정보', '프로그래밍', '인공지능 기초', '공학 일반', '창의 경영']
+                },
+                medical: {
+                    title: '🩺 의약 계열',
+                    description: '인간의 생명과 건강을 다루는 학문 분야로, 질병의 예방, 진단, 치료를 연구합니다. 높은 수준의 과학적 지식과 투철한 윤리 의식, 봉사 정신이 요구됩니다.',
+                    majors: '의예, 치의예, 한의예, 수의예, 약학, 간호, 보건 등',
+                    coreSubjects: ['미적분', '확률과 통계', '화학Ⅱ', '생명과학Ⅱ'],
+                    recommendedSubjects: ['기하', '화학Ⅰ', '생명과학Ⅰ', '보건', '심리학', '생활과 윤리']
+                },
+                arts: {
+                    title: '🎨 예술·체육 계열',
+                    description: '미적 감각과 신체 활동을 통해 인간의 감정을 표현하고 삶을 풍요롭게 만드는 분야입니다. 창의력, 표현력, 그리고 꾸준한 노력이 중요합니다.',
+                    majors: '디자인, 순수미술, 음악, 체육, 무용, 연극영화 등',
+                    coreSubjects: ['각종 미술/음악/체육 전공 실기 과목'],
+                    recommendedSubjects: ['미술사', '음악이론', '스포츠 개론', '사회·문화', '심리학', '세계사', '여행지리']
+                }
+            };
+
+            const fieldContainer = document.getElementById('field-container');
+            const recommendationContent = document.getElementById('recommendation-content');
+            
+            let activeCard = null;
+
+            fieldContainer.addEventListener('click', (e) => {
+                const card = e.target.closest('.field-card');
+                if (!card) return;
+
+                const fieldId = card.dataset.field;
+                updateRecommendations(fieldId);
+
+                if (activeCard) {
+                    activeCard.classList.remove('active');
+                }
+                card.classList.add('active');
+                activeCard = card;
+
+                document.getElementById('step3').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            function updateRecommendations(fieldId) {
+                const data = subjectData[fieldId];
+                if (!data) return;
+
+                recommendationContent.style.opacity = '0';
+
+                setTimeout(() => {
+                    recommendationContent.innerHTML = `
+                        <div class="w-full">
+                            <h3 class="text-2xl md:text-3xl font-bold text-center mb-2">${data.title}</h3>
+                            <p class="text-center text-gray-600 mb-6">${data.description}</p>
+                            
+                            <div class="mb-6 bg-blue-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-800">🎓 관련 학과</h4>
+                                <p class="text-blue-700 text-sm mt-1">${data.majors}</p>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <h4 class="font-bold text-lg mb-3 text-green-700">⭐ 핵심 권장 과목</h4>
+                                    <ul class="space-y-2">
+                                        ${data.coreSubjects.map(subject => `<li class="bg-green-50 text-green-800 px-3 py-2 rounded-md font-medium">${subject}</li>`).join('')}
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-3 text-purple-700">👍 추가 권장 과목</h4>
+                                    <ul class="space-y-2">
+                                        ${data.recommendedSubjects.map(subject => `<li class="bg-purple-50 text-purple-800 px-3 py-2 rounded-md">${subject}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    recommendationContent.style.opacity = '1';
+                }, 300);
+            }
+            
+            const checklist = document.getElementById('checklist');
+            checklist.addEventListener('click', (e) => {
+                const item = e.target.closest('.checklist-item');
+                if (item) {
+                    item.classList.toggle('completed');
+                }
+            });
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
